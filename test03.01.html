@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<link rel="manifest" href="manifest.json">
+	<meta name="theme-color" content="#6a00ff">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>obitoff - Login</title>
+    <style>
+        body {
+            background: #0a0a12;
+            color: white;
+            font-family: Arial;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+        .caixa {
+            background: #16161f;
+            padding: 30px;
+            width: 340px;
+            text-align: center;
+            border-radius: 15px;
+            border: 1px solid #2e2e44;
+            box-shadow: 0 0 25px #6a00ff;
+        }
+        h1 { color: #a855f7; margin-bottom: 5px; font-size: 32px; }
+        p.sub { color: #aaa; font-size: 13px; }
+        input {
+            width: 90%;
+            padding: 12px;
+            margin: 8px 0;
+            background: #22222f;
+            border: 1px solid #444;
+            border-radius: 8px;
+            color: white;
+            font-size: 15px;
+        }
+        button {
+            width: 98%;
+            padding: 13px;
+            margin-top: 10px;
+            background: #6a00ff;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 17px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        #erro { color: #ff5c5c; display: none; font-size: 14px; }
+        #painel { display: none; text-align: left; }
+        .opcao {
+            background: #22222f;
+            padding: 12px;
+            margin: 8px 0;
+            border-radius: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .opcao input { width: auto; transform: scale(1.5); }
+        select {
+            width: 100%;
+            padding: 10px;
+            background: #22222f;
+            color: white;
+            border-radius: 8px;
+            border: 1px solid #444;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- TELA DE LOGIN -->
+    <div class="caixa" id="tela-login">
+        <h1>OBITO FF</h1>
+        <p class="sub">Entre para configurar</p>
+        <p class="sub">DEMO - user: <b>cr</b> senha: <b>1234</b></p>
+        <input type="text" id="user" placeholder="Nome de usuário">
+        <input type="password" id="pass" placeholder="Senha">
+        <p id="erro">Usuário ou senha incorretos, cr!</p>
+        <button onclick="entrar()">ENTRAR NO JOGO</button>
+        <p class="sub" style="margin-top: 15px;">OBITO</p>
+    </div>
+
+    <!-- PAINEL DO JOGO -->
+    <div class="caixa" id="painel">
+        <h1 style="text-align: center;">OBITO FF PAINEL</h1>
+        <p style="text-align: center;">Bem-vindo, cr! Configura teu jogo:</p>
+
+        <h3>⚙️ Configurações</h3>
+
+        <div class="opcao">
+            <span>Mostrar FPS</span>
+            <input type="checkbox" id="fps">
+        </div>
+
+        <div class="opcao">
+            <span>Modo Daltônico</span>
+            <input type="checkbox" id="daltonico">
+        </div>
+
+        <div class="opcao">
+            <span>Vibração ao Atirar</span>
+            <input type="checkbox" id="vibracao" checked>
+        </div>
+
+        <div class="opcao">
+            <span>Música do Jogo</span>
+            <input type="checkbox" id="musica" checked>
+        </div>
+
+        <p>Sensibilidade da Mira:</p>
+        <select id="sens">
+            <option>Baixa</option>
+            <option selected>Média</option>
+            <option>Alta</option>
+            <option>Insana 🔥</option>
+        </select>
+
+        <p>Qualidade Gráfica:</p>
+        <select id="grafico">
+            <option>Baixa (roda liso)</option>
+            <option selected>Média</option>
+            <option>Alta</option>
+            <option>Ultra</option>
+        </select>
+
+        <button onclick="salvar()">SALVAR E JOGAR ▶️</button>
+        <button onclick="sair()" style="background: #ff3b3b;">SAIR</button>
+        <p id="salvo" style="display:none; text-align:center; color: lime;">Configurações salvas, cr! ✅</p>
+    </div>
+
+    <script>
+        function entrar() {
+            let u = document.getElementById("user").value;
+            let p = document.getElementById("pass").value;
+            if (u === "cr" && p === "1234") {
+                document.getElementById("tela-login").style.display = "none";
+                document.getElementById("painel").style.display = "block";
+            } else {
+                document.getElementById("erro").style.display = "block";
+            }
+        }
+        function sair() {
+            document.getElementById("painel").style.display = "none";
+            document.getElementById("tela-login").style.display = "block";
+            document.getElementById("user").value = "";
+            document.getElementById("pass").value = "";
+        }
+        function salvar() {
+            document.getElementById("salvo").style.display = "block";
+            setTimeout(() => {
+                document.getElementById("salvo").style.display = "none";
+            }, 2000);
+        }
+    </script>
+
+</body>
+</html>
